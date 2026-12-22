@@ -46,6 +46,7 @@ spec:
       rules:
         - { apiGroups: [""], resources: [namespaces], verbs: [get, list, watch, create, delete], why: "One namespace per nested cluster; only namespaces it created are ever deleted." }
         - { apiGroups: [kubevirt.io, subresources.kubevirt.io], resources: [virtualmachines, virtualmachineinstances], verbs: [get, list, watch, create, update, patch, delete], why: The nested cluster's control-plane and worker VMs and the bastion. }
+        - { apiGroups: [policy], resources: [poddisruptionbudgets], verbs: [get, create, update, delete], why: "A temporary PodDisruptionBudget per nested cluster while it installs, so no eviction restarts its VMs while they still run from the install ISO; deleted once the ISO is ejected." }
         - { apiGroups: [kubevirt.io], resources: [virtualmachines/status, virtualmachineinstances/status], verbs: [get, list, watch, patch], why: "Reads and updates the status of those VMs." }
         - { apiGroups: [kubevirt.io], resources: [virtualmachines/start, virtualmachines/stop, virtualmachines/restart], verbs: [create], why: "Starts, stops and restarts those VMs." }
         - { apiGroups: [subresources.kubevirt.io], resources: [virtualmachines/start, virtualmachines/stop, virtualmachines/restart, virtualmachines/addvolume, virtualmachines/removevolume, virtualmachineinstances/removevolume], verbs: [update], why: "Starts, stops and restarts those VMs, and hot-plugs and removes their disks." }
